@@ -1409,3 +1409,10 @@ body.zh-mode .event-detail-image.zh {
     grid-template-columns: 1fr;
   }
 }
+
+/* Keep the site at the reference reading scale on wide desktop views. */
+@media screen and (min-width: 1800px) {
+  body {
+    zoom: 1.25;
+  }
+}
