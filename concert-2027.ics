@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NCCUNCAF//Centennial Concert//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nccuncaf-2027-echoes-of-a-century@nccuncaf.org
+DTSTAMP:20261217T000000Z
+DTSTART:20270116T230000Z
+DTEND:20270117T010000Z
+SUMMARY:The Echoes of a Century - NCCU Centennial Concert
+LOCATION:First United Methodist Church of Palo Alto\, 625 Hamilton
+  Avenue\, Palo Alto\, CA 94301
+URL:https://www.zeffy.com/en-US/ticketing/2027-nccu-echoes-of-a-century
+END:VEVENT
+END:VCALENDAR

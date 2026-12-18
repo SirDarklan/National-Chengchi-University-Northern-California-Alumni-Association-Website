@@ -104,3 +104,28 @@ document.querySelectorAll('a[href="#top"]').forEach((link) => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
+
+const concertTimer = document.querySelector(".centennial__countdown");
+if (concertTimer) {
+  const concertStart = Date.parse("2027-01-16T23:00:00Z");
+  const digits = concertTimer.querySelectorAll("[data-cd]");
+  function updateConcertTimer() {
+    const remaining = concertStart - Date.now();
+    if (remaining <= 0) {
+      concertTimer.hidden = true;
+      return;
+    }
+    const seconds = Math.floor(remaining / 1000);
+    const parts = {
+      d: Math.floor(seconds / 86400),
+      h: Math.floor(seconds / 3600) % 24,
+      m: Math.floor(seconds / 60) % 60,
+      s: seconds % 60
+    };
+    for (const digit of digits) {
+      digit.textContent = String(parts[digit.dataset.cd]).padStart(2, "0");
+    }
+    window.setTimeout(updateConcertTimer, remaining % 1000 + 1);
+  }
+  updateConcertTimer();
+}
