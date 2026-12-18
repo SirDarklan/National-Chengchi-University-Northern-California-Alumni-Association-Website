@@ -1410,9 +1410,13 @@ body.zh-mode .event-detail-image.zh {
   }
 }
 
-/* Keep the site at the reference reading scale on wide desktop views. */
+/* Use the larger desktop scale except on the homepage's V9-sized banner. */
 @media screen and (min-width: 1800px) {
   body {
     zoom: 1.25;
+  }
+
+  #about.hero {
+    zoom: 0.8;
   }
 }
