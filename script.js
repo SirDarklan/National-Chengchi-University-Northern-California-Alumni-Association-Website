@@ -129,3 +129,42 @@ if (concertTimer) {
   }
   updateConcertTimer();
 }
+
+const galleryFilters = document.querySelector(".gallery-filters");
+if (galleryFilters) {
+  const entries = galleryFilters.parentElement.querySelectorAll("[data-event]");
+  const buttons = galleryFilters.querySelectorAll("[data-filter]");
+  const observer = "IntersectionObserver" in window
+    ? new IntersectionObserver((changes) => {
+        for (const change of changes) {
+          if (change.isIntersecting && !change.target.hidden) {
+            change.target.classList.add("is-entering");
+            observer.unobserve(change.target);
+          }
+        }
+      })
+    : null;
+
+  function showEvent(selected) {
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === selected));
+    }
+    for (const entry of entries) {
+      entry.hidden = selected !== "all" && entry.dataset.event !== selected;
+      if (entry.matches("figure")) {
+        observer?.unobserve(entry);
+        entry.classList.remove("is-entering");
+        if (!entry.hidden) observer?.observe(entry);
+      }
+    }
+  }
+
+  galleryFilters.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-filter]");
+    if (button && button.getAttribute("aria-pressed") !== "true") {
+      showEvent(button.dataset.filter);
+    }
+  });
+  showEvent("all");
+  galleryFilters.hidden = false;
+}

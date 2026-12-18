@@ -138,7 +138,13 @@
         </div>
       </section>
       <section class="gallery-wall" aria-label="Alumni event photos">
-        <header class="gallery-series-heading">
+        <div class="gallery-filters" role="group" aria-label="Filter photos by event" hidden>
+          <button type="button" data-filter="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span></button>
+          <button type="button" data-filter="seminar" aria-pressed="false"><span class="en">Seminar</span><span class="zh">講座</span></button>
+          <button type="button" data-filter="board" aria-pressed="false"><span class="en">Board Meetings</span><span class="zh">董事會會議</span></button>
+          <button type="button" data-filter="huang" aria-pressed="false"><span class="en">Professor Huang Visit</span><span class="zh">黃教授來訪</span></button>
+        </div>
+        <header class="gallery-series-heading" data-event="seminar">
           <h2>
             <span class="en">Seminar Highlights</span>
             <span class="zh">講座精彩回顧</span>
@@ -151,31 +157,31 @@
             >
           </p>
         </header>
-        <figure class="gallery-photo">
+        <figure class="gallery-photo" data-event="seminar">
           <img
             src="images/events/261024-OnlineSeminar/IMG_9350.jpg"
             alt="Chien Jarvis demonstrates a 3D art workflow during the online seminar"
           />
         </figure>
-        <figure class="gallery-photo">
+        <figure class="gallery-photo" data-event="seminar">
           <img
             src="images/events/261024-OnlineSeminar/IMG_9362.jpg"
             alt="Audience questions and digital artwork discussed during the online seminar"
           />
         </figure>
-        <figure class="gallery-photo">
+        <figure class="gallery-photo" data-event="seminar">
           <img
             src="images/events/261024-OnlineSeminar/IMG_9396.jpg"
             alt="Speaker Chien Jarvis speaking during the online seminar"
           />
         </figure>
-        <figure class="gallery-photo">
+        <figure class="gallery-photo" data-event="seminar">
           <img
             src="images/events/261024-OnlineSeminar/IMG_9402.jpg"
             alt="Participants attending the online seminar"
           />
         </figure>
-        <figure class="gallery-photo">
+        <figure class="gallery-photo" data-event="huang">
             <img
               src="images/gallery/072826黃奎博教授率政大學生參訪Google.jpg"
               alt="Google Photo Gallery"
@@ -192,7 +198,7 @@
               >
             </figcaption>
         </figure>
-                <figure class="gallery-photo">
+                <figure class="gallery-photo" data-event="huang">
           <img
             src="images/gallery/073126黃奎博教授來訪.png"
             alt="Professor Kwei-bo Huang visiting NCCU alumni in Northern California"
@@ -209,7 +215,7 @@
             >
           </figcaption>
         </figure>
-        <figure class="gallery-photo">
+        <figure class="gallery-photo" data-event="board">
           <img
             src="images/gallery/gallery_boardmeeting.png"
             alt="2027 NCCU Centennial concert program planning meeting"
@@ -225,7 +231,7 @@
             >
           </figcaption>
         </figure>
-        <figure class="gallery-photo">
+        <figure class="gallery-photo" data-event="board">
           <img
             src="images/gallery/091826-BOD Online Meeting.png"
             alt="Foundation Board Meeting"
