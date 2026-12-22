@@ -1410,7 +1410,7 @@ body.zh-mode .event-detail-image.zh {
 }
 .donor-roll ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 2px 26px;
   margin: 22px 0 0;
   padding: 0;
@@ -1435,7 +1435,7 @@ body.zh-mode .event-detail-image.zh {
     font-size: 15.5px;
   }
 }
-@media (max-width: 430px) {
+@media (max-width: 640px) {
   .donor-roll ul {
     grid-template-columns: 1fr;
   }
