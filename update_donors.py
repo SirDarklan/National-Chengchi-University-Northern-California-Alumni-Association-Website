@@ -50,18 +50,46 @@ def read_names(book):
         if not (english or chinese):
             continue
         if english.casefold() == "anonymous":
-            yield "Anonymous"
+            yield "Anonymous", ""
             continue
         if "&" in english:
             chinese = re.sub(r"\s*[/／&]\s*", " & ", chinese)
-        yield f"{english} ({chinese})" if english and chinese else english or chinese
+        yield english, chinese
 
 
 def cell_text(element):
     return "".join(t.text or "" for t in element.findall(".//{*}t")).strip()
 
 
+def donor_sort_key(entry):
+    """Sort joint entries by the first donor, ignoring parenthetical names."""
+    english, chinese = entry
+    first = (english or chinese).split("&", 1)[0].split("(", 1)[0].strip().casefold()
+    surname = first.split()[-1] if first else ""
+    return (first == "anonymous", surname, first)
+
+
+def donor_label(english, chinese):
+    label = html.escape(english or chinese, quote=False)
+    if english and chinese:
+        label += f' <span lang="zh-Hant">({html.escape(chinese, quote=False)})</span>'
+    return label
+
+
+def donor_item(english, chinese):
+    people = [name.strip() for name in english.split("&")]
+    translations = [name.strip() for name in chinese.split("&")]
+    if len(people) == 2 and len(translations) <= 2:
+        first = donor_label(people[0], translations[0])
+        second = donor_label(people[1], translations[1] if len(translations) == 2 else "")
+        label = f"{first} &amp; {second}"
+    else:
+        label = donor_label(english, chinese)
+    return f"          <li>{label}</li>\n"
+
+
 def update_page(names):
+    names = sorted(names, key=donor_sort_key)
     if not names:
         raise ValueError("Output contains no names")
     page = Path(__file__).with_name("donors.html")
@@ -75,7 +103,7 @@ def update_page(names):
                                count, heading)
     if changes != 4:
         raise ValueError("Unexpected donor count markup")
-    items = "".join(f"          <li>{html.escape(name, quote=False)}</li>\n" for name in names)
+    items = "".join(donor_item(*entry) for entry in names)
     section = heading + "<ul>\n" + items + "        </ul>" + listing.split("</ul>", 1)[1]
     updated = source[:start] + section + source[end:]
     if updated != source:

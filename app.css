@@ -1437,6 +1437,10 @@ body.zh-mode .event-detail-image.zh {
   padding: 0;
   list-style: none;
 }
+.donor-roll li span[lang="zh-Hant"] {
+  display: inline-block;
+  max-width: 100%;
+}
 .donor-roll li {
   padding: 11px 4px;
   border-bottom: 1px solid rgba(13, 34, 64, 0.12);
