@@ -757,9 +757,30 @@ footer {
   display: grid;
   gap: 18px;
 }
+.concert-detail {
+  row-gap: 28px;
+}
 .event-video-list {
+  grid-column: 1 / -1;
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+}
+@media (min-width: 1201px) {
+  .concert-detail {
+    grid-template-rows: auto 1fr;
+  }
+  .concert-detail .event-detail-media {
+    grid-row: 1 / 3;
+  }
+  .event-video-list {
+    grid-column: 2;
+  }
+}
+@media (max-width: 640px) {
+  .event-video-list {
+    grid-template-columns: 1fr;
+  }
 }
 .event-video-list figure {
   margin: 0;
@@ -1486,6 +1507,16 @@ body.zh-mode .event-detail-image.zh {
   margin: 0 0 10px;
   font: 700 clamp(32px, 4.4vw, 54px)/1.06 var(--heading-font);
   letter-spacing: -0.05em;
+}
+.centennial__title .zh > span {
+  display: inline-block;
+}
+@media (max-width: 980px) {
+  .centennial__title .zh > span {
+    display: block;
+    font-size: min(8.5vw, 1em);
+    line-height: 1.2;
+  }
 }
 .centennial__sub {
   max-width: 560px;
