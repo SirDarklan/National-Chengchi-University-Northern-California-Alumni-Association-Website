@@ -1549,7 +1549,6 @@ body.zh-mode .event-detail-image.zh {
   width: 100%;
   max-width: 300px;
   height: auto;
-  aspect-ratio: 1856 / 2304;
   max-height: 480px;
   margin: 0 auto;
   border: 6px solid var(--cream);
